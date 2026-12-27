@@ -23,7 +23,6 @@
     <a class="btn fill" href="https://wa.me/201210188098" target="_blank" rel="noopener">WhatsApp</a>
     <a class="btn" href="https://www.instagram.com/kikoweddings" target="_blank" rel="noopener">Instagram</a>
     <a class="btn" href="https://www.behance.net/karimsaid1" target="_blank" rel="noopener">Behance</a>
-    <a class="btn" id="gifts" href="boxes.html?lang=en">🎁 Christmas gifts</a>
   </nav>
   <img id="page1" src="page1.jpg" alt="Wedding collections: Package 1 6,000 EGP, Mini Wedding 7,500, Package 3 9,000, Full Day 12,000, Full Day Plus 18,000">
   <img id="page2" src="page2.jpg" alt="Signature collection: VIP 22,500 EGP, Elite 29,000 EGP">
@@ -37,8 +36,6 @@ function show() {
   document.documentElement.dir = ar ? "rtl" : "ltr";
   for (const id of ["cover", "page1", "page2"]) $(id).src = id + s + ".jpg";
   $("lang").textContent = ar ? "English" : "العربية";
-  $("gifts").textContent = ar ? "🎁 هدايا الكريسماس" : "🎁 Christmas gifts";
-  $("gifts").href = "boxes.html?lang=" + lang;
   $("pdf").textContent = ar ? "حمّل قائمة الأسعار (PDF)" : "Download the price list (PDF)";
   $("pdf").href = ar ? "Karim_Said_Price_List_AR.pdf" : "Karim_Said_Price_List.pdf";
 }
