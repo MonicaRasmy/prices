@@ -8,7 +8,7 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { min-height: 100vh; color: #f6ead9; text-align: center; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.15rem;
-         background: radial-gradient(circle at 50% 25%, #6a4a3c 0, #3b261f 45%, #1d0f0d 100%) fixed; }
+         background: #24120d; }
   [dir=rtl] body { font-family: Amiri, "Times New Roman", serif; }
   main { max-width: 640px; margin: 0 auto; padding: 14px; }
   header { display: flex; justify-content: space-between; }
@@ -21,11 +21,13 @@
   [dir=rtl] h1 em { font-style: normal; }
   .rules { opacity: .9; margin: 10px 0; }
   .terms { white-space: pre-line; font-size: 1rem; opacity: .85; line-height: 1.7; margin-top: 16px; }
-  svg.scene { display: block; width: 100%; height: auto; }
-  .gift { cursor: pointer; outline: none; transition: transform .2s; }
-  .gift:hover, .gift:focus-visible { transform: translateY(-10px); }
-  .gift.locked { cursor: default; transform: none; }
-  .gift.locked > .art { filter: grayscale(.85) brightness(.55); }
+  svg.scene { display: block; width: 100%; height: auto; border-radius: 14px; margin-top: 10px; }
+  .gift { cursor: pointer; outline: none; }
+  .gift.locked { cursor: default; }
+  .glow { fill: transparent; stroke: transparent; stroke-width: 6; stroke-linejoin: round; }
+  .gift:not(.locked):hover .glow, .gift:focus-visible .glow { stroke: #ffe3a1; fill: rgba(255,214,130,.18); }
+  .shade { fill: rgba(12,5,4,.68); }
+  [lang=en] h1, [lang=en] .deco { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   #status { margin: 8px 0 14px; font-size: 1.3rem; color: #e8c98e; }
   dialog { margin: auto; width: min(92vw, 380px); background: #4a0f18; color: #f6ead9; border: 1px solid #c9a564; border-radius: 14px; padding: 22px; text-align: center; font: inherit; }
   dialog::backdrop { background: rgba(0,0,0,.7); }
@@ -44,27 +46,13 @@
   <h1><span data-t="h1"></span><em data-t="h2"></em></h1>
   <p class="rules" data-t="rules"></p>
 
-  <svg class="scene" id="scene" viewBox="30 270 1070 1030" role="group">
-    <defs>
-      <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3e6cf"/><stop offset="1" stop-color="#cdb791"/></linearGradient>
-      <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1f4434"/><stop offset="1" stop-color="#0d231b"/></linearGradient>
-      <linearGradient id="wine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#86121f"/><stop offset="1" stop-color="#47060e"/></linearGradient>
-      <linearGradient id="champ" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ddc597"/><stop offset="1" stop-color="#a98c5b"/></linearGradient>
-      <linearGradient id="redsatin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8e1a2b"/><stop offset=".5" stop-color="#5c0815"/><stop offset="1" stop-color="#7d1222"/></linearGradient>
-      <linearGradient id="ivory" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7ead3"/><stop offset=".5" stop-color="#cfb48c"/><stop offset="1" stop-color="#ecdab9"/></linearGradient>
-      <g id="sprig" stroke-linecap="round" fill="none">
-        <path d="M0 0L-8-75M-2-20l-30-25M-3-30l26-28M-5-48l-24-22M-6-52l18-24" stroke="#3f6b3c" stroke-width="7"/>
-        <path d="M2-4L40-60M20-30l28-6M30-46l-4-26" stroke="#d9b26a" stroke-width="4"/>
-        <g fill="#a51424" stroke="none"><circle cx="8" cy="-10" r="8"/><circle cx="24" cy="-4" r="8"/><circle cx="14" cy="4" r="7"/></g>
-      </g>
-      <g id="seal"><circle r="31" fill="#7c0f19"/><circle r="23" fill="#961c25"/><path d="M0-16L9-4H4l9 11H3v7h-6V7h-10l9-11h-5Z" fill="#5d070f"/></g>
-      <g id="vine" fill="#d9b26a" stroke="#d9b26a" stroke-width="2"><path d="M0 0Q25-60 10-130" fill="none"/><path d="M8-25q-28-4-26-22q22 2 26 22zM14-50q26-8 22-28q-22 6-22 28zM15-78q-26-6-22-24q20 4 22 24zM14-100q22-10 16-28q-18 8-16 28z" stroke="none"/></g>
-      <!-- bow centred on 0,0 -->
-      <g id="bow"><path d="M-8 6L-72 150L-44 138L-24 168L18 14ZM6 8L22 160L44 134L72 148L26 4Z"/><path d="M0 0C-40-70-125-80-128-35S-60 30 0 0ZM0 0C40-70 125-80 128-35S60 30 0 0Z" stroke="#000" stroke-opacity=".18" stroke-width="3"/><path d="M-18-4C-50-42-96-48-100-30S-60 4-18-4ZM18-4C50-42 96-48 100-30S60 4 18-4Z" fill="#000" fill-opacity=".22"/></g>
-    </defs>
-    <ellipse cx="565" cy="1215" rx="560" ry="80" fill="#4a0a14"/>
+  <svg class="scene" id="scene" viewBox="0 0 941 1671" role="group">
+    <image href="tree.webp" width="941" height="1671"/>
+    <g fill="#e8b54a" stroke="#8a5a12" stroke-width="3">
+      <g transform="translate(495 300)"><path d="M0-50V-8" fill="none"/><path d="M0-8C-30-8-30 30-44 52H44C30 30 30-8 0-8Z"/><circle cy="62" r="10"/><path d="M0-10L-30-26V4ZM0-10L30-26V4Z" fill="#8a1020" stroke="none"/></g>
+      <g transform="translate(870 50)"><path d="M0-50V-8" fill="none"/><path d="M0-8C-30-8-30 30-44 52H44C30 30 30-8 0-8Z"/><circle cy="62" r="10"/><path d="M0-10L-30-26V4ZM0-10L30-26V4Z" fill="#8a1020" stroke="none"/></g>
+    </g>
     <g id="gifts"></g>
-    <g transform="translate(672 1165)" stroke="#8a6420" stroke-width="2"><circle cx="-32" r="52" fill="#c99a3f"/><circle cx="42" cy="-14" r="45" fill="#e2bd6a"/><path d="M-50-45q18 45 0 92M-32-50v102M-14-45q-18 45 0 92" fill="none"/></g>
   </svg>
   <p id="status" aria-live="polite"></p>
   <button class="btn" id="again" type="button" data-t="again" hidden></button>
@@ -81,9 +69,9 @@
     <button class="btn" type="button" onclick="dlg.close()" data-t="cancel"></button>
   </form>
   <div id="result" hidden>
-    <p data-t="won"></p>
+    <p id="wonMsg"></p>
     <p class="prize" id="prize" dir="auto"></p>
-    <p><span data-t="code"></span> <b id="code" dir="ltr"></b><br><span data-t="shot"></span></p>
+    <p id="codeLine"><span data-t="code"></span> <b id="code" dir="ltr"></b><br><span data-t="shot"></span></p>
     <a class="btn fill" id="claim" target="_blank" rel="noopener" data-t="claim"></a>
     <button class="btn" type="button" onclick="dlg.close()" data-t="close"></button>
   </div>
@@ -94,16 +82,16 @@ const URL_ = "https://hgkyieymcbcxczuzivqz.supabase.co";
 /* the "anon public" key, meant for browsers */
 const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhna3lpZXltY2JjeGN6dXppdnF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI1NzQ0MzIsImV4cCI6MjEwODE1MDQzMn0.KiPb7AhVqVsuHH99WHd6z0BISHcNzpIQm7lnq49gju0";
 const T = {
-  en: { back: "← Price list", other: "العربية", h1: "Five boxes. Five surprises.", h2: "One Christmas to remember.", rules: "Pick a box. Once it's opened it's taken. One box per person.",
-        terms: "Conditions\nValid for bookings made by 31 January 2027.\nOne gift per booking, not exchangeable for cash.\nClaim your gift on WhatsApp within 7 days.",
+  en: { back: "← Price list", other: "العربية", h1: "Ten boxes. Ten surprises.", h2: "One Christmas to remember.", lost: "Oh, not this time!", rules: "Ten boxes, 01 to 10. Pick one. Once it's opened it's taken. One box per person.",
+        terms: "Conditions\nThe offer runs until all gifts are taken or until 31 January 2027.\nYour gift applies if you book during January 2027.\nOne gift per booking, not exchangeable for cash.\nClaim your gift on WhatsApp within 7 days.",
         open: "Open the box", cancel: "Cancel", won: "Merry Christmas! You won", code: "Your code:", shot: "Take a screenshot, then send it to us from the same number.", claim: "Claim on WhatsApp", close: "Close", again: "Show my prize",
-        name: "Your name", phone: "Your WhatsApp number", title: n => "Open box " + n, taken: "Taken", soon: "Coming soon", gone: "All boxes have been opened.", left: n => "Boxes left: " + n,
+        name: "Your name", phone: "Your WhatsApp number", title: n => "Open box " + n, taken: "Taken", over: "This offer has ended.", soon: "Coming soon", gone: "All boxes have been opened.", left: n => "Boxes left: " + n,
         already: "This number has already opened a box.", took: "Someone just took that box. Try another one.", invalid: "Please check your name and number.", fail: "Something went wrong. Please try again.",
         msg: (w, p) => `Hi! I opened mystery box ${w.box} and won: ${p}. My code is ${w.code}.` },
-  ar: { back: "قائمة الأسعار →", other: "English", h1: "خمس علب. خمس مفاجآت.", h2: "وكريسماس ما يتنسيش.", rules: "اختار علبة. العلبة اللي تتفتح بتتاخد، وكل شخص له علبة واحدة.",
-        terms: "الشروط\nالهدية سارية على الحجز لحد ٣١ يناير ٢٠٢٧.\nهدية واحدة لكل حجز، ومش بتتبدل بفلوس.\nلازم تستلم هديتك على الواتساب خلال ٧ أيام.",
+  ar: { back: "قائمة الأسعار →", other: "English", h1: "عشر علب. عشر مفاجآت.", h2: "وكريسماس ما يتنسيش.", lost: "المرة دي لأ!", rules: "عشر علب من ٠١ لـ ١٠. اختار علبة. العلبة اللي تتفتح بتتاخد، وكل شخص له علبة واحدة.",
+        terms: "الشروط\nالعرض مستمر لحد ما كل الهدايا تتاخد أو لحد ٣١ يناير ٢٠٢٧.\nالهدية سارية لو حجزت خلال شهر يناير ٢٠٢٧.\nهدية واحدة لكل حجز، ومش بتتبدل بفلوس.\nلازم تستلم هديتك على الواتساب خلال ٧ أيام.",
         open: "افتح العلبة", cancel: "إلغاء", won: "كريسماس سعيد! كسبت", code: "الكود بتاعك:", shot: "خد سكرين شوت وابعتها لنا من نفس الرقم.", claim: "استلم على واتساب", close: "إغلاق", again: "شوف جايزتي",
-        name: "اسمك", phone: "رقم الواتساب", title: n => "افتح العلبة رقم " + n, taken: "اتاخدت", soon: "قريباً", gone: "كل العلب اتفتحت.", left: n => "العلب المتبقية: " + n,
+        name: "اسمك", phone: "رقم الواتساب", title: n => "افتح العلبة رقم " + n, taken: "اتاخدت", over: "العرض انتهى.", soon: "قريباً", gone: "كل العلب اتفتحت.", left: n => "العلب المتبقية: " + n,
         already: "الرقم ده فتح علبة قبل كده.", took: "حد سبقك على العلبة دي. جرب علبة تانية.", invalid: "راجع الاسم والرقم من فضلك.", fail: "حصلت مشكلة. حاول تاني.",
         msg: (w, p) => `أهلاً! فتحت العلبة رقم ${w.box} وكسبت: ${p}. الكود بتاعي ${w.code}.` }
 };
@@ -113,47 +101,40 @@ let lang = new URLSearchParams(location.search).get("lang") || (navigator.langua
 if (!T[lang]) lang = "en";
 let rows = null, chosen = 0;
 
-/* box number, x, y, width, height, paper, ribbon, bow x, bow y, gold vines */
+/* box number, clickable outline on tree.webp (941 x 1671), centre of its tag */
 const BOXES = [
-  [2,  98, 385, 400, 470, "green", "redsatin", 310, 530, false],
-  [3, 532, 275, 430, 530, "wine",  "ivory",    728, 455, false],
-  [1, 318, 652, 396, 530, "cream", "redsatin", 510, 812, false],
-  [4, 712, 732, 374, 440, "green", "ivory",    868, 900, true],
-  [5,  44, 865, 300, 380, "champ", "redsatin", 225, 1025, false]
+  [1, "105,772 332,772 332,1008 105,1008", 208, 893],
+  [2, "304,877 530,877 530,1078 304,1078", 458, 972],
+  [3, "62,1012 281,1012 281,1140 254,1150 254,1250 62,1250", 170, 1140],
+  [4, "451,1060 490,1022 625,1022 668,1060 668,1265 515,1265 515,1140 451,1085", 595, 1130],
+  [5, "254,1140 310,1082 460,1082 515,1140 515,1300 254,1300", 433, 1200],
+  [6, "655,903 752,933 722,1040 722,1160 672,1165 630,1090 632,1035", 684, 1062],
+  [7, "815,903 912,940 872,1040 850,1135 795,1148 772,1110 815,1020", 836, 1045],
+  [8, "578,1290 640,1282 728,1300 718,1380 698,1420 712,1530 622,1530 610,1420", 662, 1440],
+  [9, "455,250 535,250 560,420 430,420", 495, 392],
+  [10, "825,0 915,0 940,170 800,170", 870, 142]
 ];
-function art([n, x, y, w, h, paper, rib, bx, by, vines]) {
-  const s = w < 320 ? .82 : 1;
-  return `<g class="art"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="url(#${paper})"/>
-    <rect x="${x}" y="${y}" width="${w}" height="${38}" rx="8" fill="#fff" opacity=".12"/>
-    ${vines ? `<use href="#vine" transform="translate(${x+30} ${y+h-10})"/><use href="#vine" transform="translate(${x+w-35} ${y+h-20}) rotate(-15)"/><use href="#vine" transform="translate(${x+w-12} ${y+140}) rotate(-40)"/><use href="#vine" transform="translate(${x+8} ${y+120}) rotate(35)"/>` : ""}
-    <rect x="${bx-30}" y="${y}" width="60" height="${h}" fill="url(#${rib})"/>
-    <rect x="${x}" y="${by-30}" width="${w}" height="60" fill="url(#${rib})"/>
-    <use href="#sprig" transform="translate(${bx+22} ${by-8}) scale(${s})"/>
-    <use href="#bow" fill="url(#${rib})" transform="translate(${bx} ${by}) scale(${s})"/>
-    <g transform="translate(${bx+38*s} ${by+28*s}) rotate(-8) scale(${s})"><path d="M22 0H80L108 34V160H-6V34Z" fill="#f6ead0" stroke="#c9a564" stroke-width="3"/>
-      <text x="51" y="92" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="62" fill="#7c0f19">0${n}</text>
-      <text x="51" y="138" text-anchor="middle" font-size="32" fill="#b8903f">❄</text></g>
-    <use href="#seal" transform="translate(${bx} ${by}) scale(${s})"/></g>`;
-}
-
 function saved() { try { return JSON.parse(localStorage.getItem("ks-prize")); } catch { return null; } }
 function prizeText(p) { const a = p.split("|").map(s => s.trim()); return (lang === "ar" && a[1]) || a[0]; }
 
 function draw() {
   const t = T[lang];
-  $("gifts").innerHTML = BOXES.map(b => {
-    const [n, x, y, w, h] = b;
+  $("gifts").innerHTML = BOXES.map(([n, pts, cx, cy]) => {
     const row = rows && rows.find(r => r.box === n);
     const locked = !row || row.taken || !row.ready;
-    const label = row && row.taken ? t.taken : "";
-    return `<g class="gift${locked ? " locked" : ""}" data-box="${n}" role="button" tabindex="${locked ? -1 : 0}" aria-disabled="${locked}" aria-label="0${n} ${label}">${art(b)}
-      ${label ? `<g transform="translate(${x+w/2} ${y+78}) rotate(-12)"><rect x="-105" y="-36" width="210" height="72" rx="10" fill="#f6ead0"/><text y="14" text-anchor="middle" font-size="44" fill="#7c0f19" font-family="Amiri, Georgia, serif">${label}</text></g>` : ""}</g>`;
+    const taken = row && row.taken;
+    return `<g class="gift${locked ? " locked" : ""}" data-box="${n}" role="button" tabindex="${locked ? -1 : 0}" aria-disabled="${locked}" aria-label="${n} ${taken ? t.taken : ""}">
+      <polygon points="${pts}" class="${taken ? "shade" : "glow"}"/>
+      ${n > 5 && !taken ? `<g transform="translate(${cx} ${cy}) rotate(-8)"><path d="M-22-44H22L38-26V44H-38V-26Z" fill="#f6ead0" stroke="#c9a564" stroke-width="3"/><g text-anchor="middle" font-size="32" font-weight="700" fill="#5d0a14" font-family="Georgia, serif"><text y="0">${String(n).padStart(2, "0")}</text><text y="33">?</text></g></g>` : ""}
+      ${taken ? `<g transform="translate(${cx} ${cy}) rotate(-10) scale(${n > 5 ? .8 : 1})"><rect x="-80" y="-32" width="160" height="64" rx="10" fill="#f6ead0" stroke="#7c0f19" stroke-width="3"/><text y="13" text-anchor="middle" font-size="38" fill="#7c0f19" font-family="Amiri, Georgia, serif">${t.taken}</text></g>` : ""}</g>`;
   }).join("");
   if (!rows) $("status").textContent = t.soon;
   else {
     const left = rows.filter(r => r.ready && !r.taken).length;
     $("status").textContent = rows.every(r => r.taken) ? t.gone : left ? t.left(left) : t.soon;
   }
+  // the offer closes at midnight, Cairo time, at the end of 31 January 2027
+  if (Date.now() >= Date.parse("2027-02-01T00:00:00+02:00")) $("status").textContent = t.over;
   $("again").hidden = !saved();
 }
 
@@ -179,6 +160,9 @@ async function rpc(fn, body) {
 }
 async function load() {
   try { rows = await rpc("mystery_status"); } catch { rows = null; }
+  // if the owner reopened this device's box, forget the old result
+  const mine = saved();
+  if (mine && rows && rows.some(r => r.box === mine.box && !r.taken)) localStorage.removeItem("ks-prize");
   draw();
 }
 
@@ -186,6 +170,9 @@ function showPrize(w) {
   $("form").hidden = true; $("result").hidden = false;
   $("prize").textContent = prizeText(w.prize); $("code").textContent = w.code;
   $("claim").href = "https://wa.me/201210188098?text=" + encodeURIComponent(T[lang].msg(w, prizeText(w.prize)));
+  const lost = /^hard luck/i.test(w.prize);
+  $("wonMsg").textContent = lost ? T[lang].lost : T[lang].won;
+  $("codeLine").hidden = $("claim").hidden = lost;
   if (!dlg.open) dlg.showModal();
 }
 function pick(e) {
