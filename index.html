@@ -17,16 +17,33 @@
 </head>
 <body>
 <main>
-  <img src="cover.jpg" alt="Karim Said wedding price list cover">
+  <nav><button class="btn" id="lang" type="button">العربية</button></nav>
+  <img id="cover" src="cover.jpg" alt="Karim Said wedding price list cover">
   <nav>
     <a class="btn fill" href="https://wa.me/201210188098" target="_blank" rel="noopener">WhatsApp</a>
     <a class="btn" href="https://www.instagram.com/kikoweddings" target="_blank" rel="noopener">Instagram</a>
     <a class="btn" href="https://www.behance.net/karimsaid1" target="_blank" rel="noopener">Behance</a>
-    <a class="btn" href="boxes.html">🎁 Christmas gifts | هدايا الكريسماس</a>
+    <a class="btn" id="gifts" href="boxes.html?lang=en">🎁 Christmas gifts</a>
   </nav>
-  <img src="page1.jpg" alt="Wedding collections: Package 1 6,000 EGP, Mini Wedding 7,500, Package 3 9,000, Full Day 12,000, Full Day Plus 18,000">
-  <img src="page2.jpg" alt="Signature collection: VIP 22,500 EGP, Elite 29,000 EGP">
-  <a class="btn" href="Karim_Said_Price_List.pdf" download>Download the price list (PDF)</a>
+  <img id="page1" src="page1.jpg" alt="Wedding collections: Package 1 6,000 EGP, Mini Wedding 7,500, Package 3 9,000, Full Day 12,000, Full Day Plus 18,000">
+  <img id="page2" src="page2.jpg" alt="Signature collection: VIP 22,500 EGP, Elite 29,000 EGP">
+  <a class="btn" id="pdf" href="Karim_Said_Price_List.pdf" download>Download the price list (PDF)</a>
 </main>
+<script>
+let lang = new URLSearchParams(location.search).get("lang") === "ar" ? "ar" : "en";
+function show() {
+  const ar = lang === "ar", s = ar ? "-ar" : "", $ = id => document.getElementById(id);
+  document.documentElement.lang = lang;
+  document.documentElement.dir = ar ? "rtl" : "ltr";
+  for (const id of ["cover", "page1", "page2"]) $(id).src = id + s + ".jpg";
+  $("lang").textContent = ar ? "English" : "العربية";
+  $("gifts").textContent = ar ? "🎁 هدايا الكريسماس" : "🎁 Christmas gifts";
+  $("gifts").href = "boxes.html?lang=" + lang;
+  $("pdf").textContent = ar ? "حمّل قائمة الأسعار (PDF)" : "Download the price list (PDF)";
+  $("pdf").href = ar ? "Karim_Said_Price_List_AR.pdf" : "Karim_Said_Price_List.pdf";
+}
+document.getElementById("lang").onclick = () => { lang = lang === "en" ? "ar" : "en"; show(); };
+show();
+</script>
 </body>
 </html>
