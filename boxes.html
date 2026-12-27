@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Karim Said - Mystery Boxes</title>
+<title>Karim Said - Christmas Gifts</title>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -51,6 +51,11 @@
       <g transform="translate(495 300)"><path d="M0-50V-8" fill="none"/><path d="M0-8C-30-8-30 30-44 52H44C30 30 30-8 0-8Z"/><circle cy="62" r="10"/><path d="M0-10L-30-26V4ZM0-10L30-26V4Z" fill="#8a1020" stroke="none"/></g>
       <g transform="translate(870 50)"><path d="M0-50V-8" fill="none"/><path d="M0-8C-30-8-30 30-44 52H44C30 30 30-8 0-8Z"/><circle cy="62" r="10"/><path d="M0-10L-30-26V4ZM0-10L30-26V4Z" fill="#8a1020" stroke="none"/></g>
     </g>
+    <g text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" direction="ltr">
+      <rect x="598" y="512" width="322" height="318" rx="40" fill="#4e0d14" stroke="#d9b26a" stroke-width="5"/>
+      <rect x="612" y="526" width="294" height="290" rx="30" fill="none" stroke="#d9b26a" stroke-width="1.5"/>
+      <g fill="#f3d9a4" font-size="54"><text x="759" y="600">Christmas</text><text x="759" y="658">Gifts.</text><text x="759" y="722">Ten</text><text x="759" y="780">Surprises.</text></g>
+    </g>
     <g id="gifts"></g>
   </svg>
   <p id="status" aria-live="polite"></p>
@@ -81,18 +86,18 @@ const URL_ = "https://hgkyieymcbcxczuzivqz.supabase.co";
 /* the "anon public" key, meant for browsers */
 const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhna3lpZXltY2JjeGN6dXppdnF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI1NzQ0MzIsImV4cCI6MjEwODE1MDQzMn0.KiPb7AhVqVsuHH99WHd6z0BISHcNzpIQm7lnq49gju0";
 const T = {
-  en: { back: "← Price list", other: "العربية", h1: "Ten boxes. Ten surprises.", h2: "One Christmas to remember.", lost: "Oh, not this time!", rules: "Ten boxes, 01 to 10. Pick one. Once it's opened it's taken. One box per person.",
+  en: { back: "← Price list", other: "العربية", h1: "Christmas gifts. Ten surprises.", h2: "One Christmas to remember.", lost: "Oh, not this time!", rules: "Ten gifts, 01 to 10. Pick one. Once it's opened it's taken. One gift per person.",
         terms: "Conditions\nThe offer runs until all gifts are taken or until 31 January 2027.\nYour gift applies if you book during January 2027.\nOne gift per booking, not exchangeable for cash.\nClaim your gift on WhatsApp within 7 days.",
-        open: "Open the box", cancel: "Cancel", won: "Merry Christmas! You won", code: "Your code:", shot: "Take a screenshot, then send it to us from the same number.", claim: "Claim on WhatsApp", close: "Close", again: "Show my prize",
-        name: "Your name", phone: "Your WhatsApp number", title: n => "Open box " + n, taken: "Taken", over: "This offer has ended.", soon: "Coming soon", gone: "All boxes have been opened.", left: n => "Boxes left: " + n,
-        already: "This number has already opened a box.", took: "Someone just took that box. Try another one.", invalid: "Please check your name and number.", fail: "Something went wrong. Please try again.",
-        msg: (w, p) => `Hi! I opened mystery box ${w.box} and won: ${p}. My code is ${w.code}.` },
-  ar: { back: "قائمة الأسعار →", other: "English", h1: "عشر علب. عشر مفاجآت.", h2: "وكريسماس ما يتنسيش.", lost: "المرة دي لأ!", rules: "عشر علب من ٠١ لـ ١٠. اختار علبة. العلبة اللي تتفتح بتتاخد، وكل شخص له علبة واحدة.",
+        open: "Open the gift", cancel: "Cancel", won: "Merry Christmas! You won", code: "Your code:", shot: "Take a screenshot, then send it to us from the same number.", claim: "Claim on WhatsApp", close: "Close", again: "Show my prize",
+        name: "Your name", phone: "Your WhatsApp number", title: n => "Open gift " + n, taken: "Taken", over: "This offer has ended.", soon: "Coming soon", gone: "All gifts have been opened.", left: n => "Gifts left: " + n,
+        already: "This number has already opened a gift.", took: "Someone just took that gift. Try another one.", invalid: "Please check your name and number.", fail: "Something went wrong. Please try again.",
+        msg: (w, p) => `Hi! I opened Christmas gift ${w.box} and won: ${p}. My code is ${w.code}.` },
+  ar: { back: "قائمة الأسعار →", other: "English", h1: "هدايا الكريسماس. عشر مفاجآت.", h2: "وكريسماس ما يتنسيش.", lost: "المرة دي لأ!", rules: "عشر هدايا من ٠١ لـ ١٠. اختار هدية. الهدية اللي تتفتح بتتاخد، وكل شخص له هدية واحدة.",
         terms: "الشروط\nالعرض مستمر لحد ما كل الهدايا تتاخد أو لحد ٣١ يناير ٢٠٢٧.\nالهدية سارية لو حجزت خلال شهر يناير ٢٠٢٧.\nهدية واحدة لكل حجز، ومش بتتبدل بفلوس.\nلازم تستلم هديتك على الواتساب خلال ٧ أيام.",
-        open: "افتح العلبة", cancel: "إلغاء", won: "كريسماس سعيد! كسبت", code: "الكود بتاعك:", shot: "خد سكرين شوت وابعتها لنا من نفس الرقم.", claim: "استلم على واتساب", close: "إغلاق", again: "شوف جايزتي",
-        name: "اسمك", phone: "رقم الواتساب", title: n => "افتح العلبة رقم " + n, taken: "اتاخدت", over: "العرض انتهى.", soon: "قريباً", gone: "كل العلب اتفتحت.", left: n => "العلب المتبقية: " + n,
-        already: "الرقم ده فتح علبة قبل كده.", took: "حد سبقك على العلبة دي. جرب علبة تانية.", invalid: "راجع الاسم والرقم من فضلك.", fail: "حصلت مشكلة. حاول تاني.",
-        msg: (w, p) => `أهلاً! فتحت العلبة رقم ${w.box} وكسبت: ${p}. الكود بتاعي ${w.code}.` }
+        open: "افتح الهدية", cancel: "إلغاء", won: "كريسماس سعيد! كسبت", code: "الكود بتاعك:", shot: "خد سكرين شوت وابعتها لنا من نفس الرقم.", claim: "استلم على واتساب", close: "إغلاق", again: "شوف جايزتي",
+        name: "اسمك", phone: "رقم الواتساب", title: n => "افتح الهدية رقم " + n, taken: "اتاخدت", over: "العرض انتهى.", soon: "قريباً", gone: "كل الهدايا اتفتحت.", left: n => "الهدايا المتبقية: " + n,
+        already: "الرقم ده فتح هدية قبل كده.", took: "حد سبقك على الهدية دي. جرب هدية تانية.", invalid: "راجع الاسم والرقم من فضلك.", fail: "حصلت مشكلة. حاول تاني.",
+        msg: (w, p) => `أهلاً! فتحت هدية الكريسماس رقم ${w.box} وكسبت: ${p}. الكود بتاعي ${w.code}.` }
 };
 const $ = id => document.getElementById(id);
 const dlg = $("dlg");
