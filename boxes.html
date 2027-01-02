@@ -29,6 +29,9 @@
   .shade { fill: rgba(12,5,4,.68); }
   [lang=en] h1, [lang=en] .deco { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   #status { margin: 8px 0 14px; font-size: 1.3rem; color: #e8c98e; }
+  #won { list-style: none; max-width: 480px; margin: 0 auto 16px; text-align: start; }
+  #won li { display: flex; gap: 12px; padding: 8px 4px; border-bottom: 1px solid rgba(201,165,100,.35); line-height: 1.4; }
+  #won b { color: #e8c98e; }
   dialog { margin: auto; width: min(92vw, 380px); background: #4a0f18; color: #f6ead9; border: 1px solid #c9a564; border-radius: 14px; padding: 22px; text-align: center; font: inherit; }
   dialog::backdrop { background: rgba(0,0,0,.7); }
   dialog p { margin-bottom: 12px; }
@@ -59,6 +62,7 @@
     <g id="gifts"></g>
   </svg>
   <p id="status" aria-live="polite"></p>
+  <div id="wonBox" hidden><p class="prize" data-t="opened"></p><ul id="won"></ul></div>
   <button class="btn" id="again" type="button" data-t="again" hidden></button>
   <p class="terms" data-t="terms"></p>
 </main>
@@ -89,13 +93,13 @@ const T = {
   en: { back: "← Price list", other: "العربية", h1: "Christmas gifts. Ten surprises.", h2: "One Christmas to remember.", lost: "Oh, not this time!", rules: "Ten gifts, 01 to 10. Pick one. Once it's opened it's taken. One gift per person.",
         terms: "Conditions\nThe offer runs until all gifts are taken or until 31 January 2027.\nYour gift applies if you book during January 2027.\nOne gift per booking, not exchangeable for cash.\nClaim your gift on WhatsApp within 7 days.",
         open: "Open the gift", cancel: "Cancel", won: "Merry Christmas! You won", code: "Your code:", shot: "Take a screenshot, then send it to us from the same number.", claim: "Claim on WhatsApp", close: "Close", again: "Show my prize",
-        name: "Your name", phone: "Your WhatsApp number", title: n => "Open gift " + n, taken: "Taken", over: "This offer has ended.", soon: "Coming soon", gone: "All gifts have been opened.", left: n => "Gifts left: " + n,
+        name: "Your name", phone: "Your WhatsApp number", title: n => "Open gift " + n, taken: "Taken", opened: "Gifts already taken", luck: "Hard luck", over: "This offer has ended.", soon: "Coming soon", gone: "All gifts have been opened.", left: n => "Gifts left: " + n,
         already: "This number has already opened a gift.", took: "Someone just took that gift. Try another one.", invalid: "Please check your name and number.", fail: "Something went wrong. Please try again.",
         msg: (w, p) => `Hi! I opened Christmas gift ${w.box} and won: ${p}. My code is ${w.code}.` },
   ar: { back: "قائمة الأسعار →", other: "English", h1: "هدايا الكريسماس. عشر مفاجآت.", h2: "وكريسماس ما يتنسيش.", lost: "المرة دي لأ!", rules: "عشر هدايا من ٠١ لـ ١٠. اختار هدية. الهدية اللي تتفتح بتتاخد، وكل شخص له هدية واحدة.",
         terms: "الشروط\nالعرض مستمر لحد ما كل الهدايا تتاخد أو لحد ٣١ يناير ٢٠٢٧.\nالهدية سارية لو حجزت خلال شهر يناير ٢٠٢٧.\nهدية واحدة لكل حجز، ومش بتتبدل بفلوس.\nلازم تستلم هديتك على الواتساب خلال ٧ أيام.",
         open: "افتح الهدية", cancel: "إلغاء", won: "كريسماس سعيد! كسبت", code: "الكود بتاعك:", shot: "خد سكرين شوت وابعتها لنا من نفس الرقم.", claim: "استلم على واتساب", close: "إغلاق", again: "شوف جايزتي",
-        name: "اسمك", phone: "رقم الواتساب", title: n => "افتح الهدية رقم " + n, taken: "اتاخدت", over: "العرض انتهى.", soon: "قريباً", gone: "كل الهدايا اتفتحت.", left: n => "الهدايا المتبقية: " + n,
+        name: "اسمك", phone: "رقم الواتساب", title: n => "افتح الهدية رقم " + n, taken: "اتاخدت", opened: "الهدايا اللي اتاخدت", luck: "حظ أوفر المرة الجاية", over: "العرض انتهى.", soon: "قريباً", gone: "كل الهدايا اتفتحت.", left: n => "الهدايا المتبقية: " + n,
         already: "الرقم ده فتح هدية قبل كده.", took: "حد سبقك على الهدية دي. جرب هدية تانية.", invalid: "راجع الاسم والرقم من فضلك.", fail: "حصلت مشكلة. حاول تاني.",
         msg: (w, p) => `أهلاً! فتحت هدية الكريسماس رقم ${w.box} وكسبت: ${p}. الكود بتاعي ${w.code}.` }
 };
@@ -103,7 +107,7 @@ const $ = id => document.getElementById(id);
 const dlg = $("dlg");
 let lang = new URLSearchParams(location.search).get("lang") || (navigator.language.startsWith("ar") ? "ar" : "en");
 if (!T[lang]) lang = "en";
-let rows = null, chosen = 0;
+let rows = null, prizes = [], chosen = 0;
 
 /* box number, clickable outline on tree.webp (941 x 1671), centre of its tag */
 const BOXES = [
@@ -130,7 +134,7 @@ function draw() {
     return `<g class="gift${locked ? " locked" : ""}" data-box="${n}" role="button" tabindex="${locked ? -1 : 0}" aria-disabled="${locked}" aria-label="${n} ${taken ? t.taken : ""}">
       <polygon points="${pts}" class="${taken ? "shade" : "glow"}"/>
       ${n > 5 && !taken ? `<g transform="translate(${cx} ${cy}) rotate(-8)"><path d="M-22-44H22L38-26V44H-38V-26Z" fill="#f6ead0" stroke="#c9a564" stroke-width="3"/><g text-anchor="middle" font-size="32" font-weight="700" fill="#5d0a14" font-family="Georgia, serif"><text y="0">${String(n).padStart(2, "0")}</text><text y="33">?</text></g></g>` : ""}
-      ${taken ? `<g transform="translate(${cx} ${cy}) rotate(-10) scale(${n > 5 ? .8 : 1})"><rect x="-80" y="-32" width="160" height="64" rx="10" fill="#f6ead0" stroke="#7c0f19" stroke-width="3"/><text y="13" text-anchor="middle" font-size="38" fill="#7c0f19" font-family="Amiri, Georgia, serif">${t.taken}</text></g>` : ""}</g>`;
+      ${taken ? `<g transform="translate(${cx} ${cy}) rotate(-10) scale(${n > 5 ? .8 : 1})"><rect x="-80" y="-32" width="160" height="64" rx="10" fill="#f6ead0" stroke="#7c0f19" stroke-width="3"/><text y="13" text-anchor="middle" font-size="32" fill="#7c0f19" font-family="Amiri, Georgia, serif">${String(n).padStart(2, "0")} ${t.taken}</text></g>` : ""}</g>`;
   }).join("");
   if (!rows) $("status").textContent = t.soon;
   else {
@@ -139,6 +143,17 @@ function draw() {
   }
   // the offer closes at midnight, Cairo time, at the end of 31 January 2027
   if (Date.now() >= Date.parse("2027-02-01T00:00:00+02:00")) $("status").textContent = t.over;
+  // what was inside the gifts that are already taken (never the unopened ones, never who won)
+  const shown = prizes.filter(p => p.prize && rows && rows.some(r => r.box === p.box && r.taken)).sort((a, b) => a.box - b.box);
+  $("won").replaceChildren(...shown.map(p => {
+    const li = document.createElement("li"), b = document.createElement("b"), s = document.createElement("span");
+    b.textContent = String(p.box).padStart(2, "0");
+    s.textContent = /^hard luck/i.test(p.prize) ? t.luck : prizeText(p.prize);
+    s.dir = "auto";
+    li.append(b, s);
+    return li;
+  }));
+  $("wonBox").hidden = !shown.length;
   $("again").hidden = !saved();
 }
 
@@ -164,6 +179,7 @@ async function rpc(fn, body) {
 }
 async function load() {
   try { rows = await rpc("mystery_status"); } catch { rows = null; }
+  try { prizes = await rpc("mystery_taken_prizes"); } catch { /* keep the last list */ }
   // if the owner reopened this device's box, forget the old result
   const mine = saved();
   if (mine && rows && rows.some(r => r.box === mine.box && !r.taken)) localStorage.removeItem("ks-prize");
